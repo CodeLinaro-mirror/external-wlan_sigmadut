@@ -454,7 +454,11 @@ int sigma_nan_enable(struct sigma_dut *dut, struct sigma_conn *conn,
 		req.config_2dot4g_sdf = 1;
 		req.sdf_2dot4g_val = 1;
 	}
-
+	req.config_enable_ranging = 1;
+	req.enable_ranging = 1;
+    sigma_dut_print(dut, DUT_MSG_INFO,
+				"%s Ranging enabled in nan_enable cmd",
+				__func__);
 	nan_enable_request(0, global_interface_handle, &req);
 
 	if (nan_availability) {
@@ -1217,7 +1221,7 @@ static int sigma_nan_range_request(struct sigma_dut *dut,
 	req.service_name_len = strlen((char *) req.service_name);
 
 	req.subscribe_id = global_subscribe_id;
-	req.sdea_params.ranging_state = 1;
+	req.sdea_params.ranging_state = NAN_RANGING_ENABLE;
 	req.sdea_params.range_report = NAN_ENABLE_RANGE_REPORT;
 	req.range_response_cfg.requestor_instance_id = global_match_handle;
 	req.range_response_cfg.ranging_response = NAN_RANGE_REQUEST_ACCEPT;
